@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -10,6 +11,13 @@
   --ad-gray-500: #767677;
   --ad-gray-700: #3a3a3a;
   --ad-red: #e32b2b;
+  --ad-gold: #cda05d;
+  --ad-gold-light: #f0d492;
+  --ad-gold-gradient: linear-gradient(
+    90deg,
+    var(--ad-gold) 0%,
+    var(--ad-gold-light) 100%
+  );
   --ad-blue-focus: #0066cc;
   --ad-font: "AdihausDIN", "Helvetica Neue", Arial, sans-serif;
   --ad-font-display: "AdineuePRO", "Arial Black", "Helvetica Neue", Arial,
@@ -66,12 +74,168 @@ button {
   background: var(--ad-white);
 }
 
+.worldwide-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(240, 212, 146, 0.14), transparent 34%),
+    linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.92)),
+    url("/S01VPC.webp") center / cover;
+  color: var(--ad-white);
+  text-align: center;
+}
+
+.worldwide-loader-card {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(76vw, 320px);
+}
+
+.worldwide-loader-mark {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 124px;
+  color: var(--ad-gold-light);
+}
+
+.worldwide-loader-mark .fifa-logo {
+  width: 74px;
+  height: 116px;
+}
+
+.worldwide-loader-mark .fifa-logo path {
+  fill: transparent;
+  stroke: var(--ad-gold-light);
+  stroke-width: 42;
+  stroke-dasharray: 12000;
+  stroke-dashoffset: 12000;
+  animation: fifaStroke 1.65s ease forwards, fifaFill 0.7s ease forwards 1.1s;
+}
+
+.worldwide-loader-card > span {
+  color: var(--ad-white);
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 21px;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.worldwide-loader-bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.worldwide-loader-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: var(--ad-gold-gradient);
+  animation: loaderBar 1.15s ease-in-out infinite;
+}
+
+@keyframes fifaStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fifaFill {
+  to {
+    fill: var(--ad-gold-light);
+    stroke: transparent;
+  }
+}
+
+@keyframes loaderBar {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.config-page {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #111;
+  color: var(--ad-white);
+}
+
+.config-card {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 24px;
+  background: #1d1d1d;
+}
+
+.config-card-wide {
+  width: min(100%, 1040px);
+}
+
+.config-card h1 {
+  margin: 0;
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 38px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.config-card label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.config-card input,
+.config-card textarea {
+  width: 100%;
+  border: 1px solid #555;
+  border-radius: 0;
+  padding: 12px;
+  background: #090909;
+  color: var(--ad-white);
+  font-family: var(--ad-font);
+  text-transform: none;
+}
+
+.config-card textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.config-card button {
+  min-height: 46px;
+  border: 0;
+  background: var(--ad-gold-gradient);
+  color: #111;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--ad-white);
-  border-bottom: 1px solid var(--ad-gray-300);
+  background: var(--ad-black);
 }
 
 .promo-bar {
@@ -86,6 +250,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  white-space: nowrap;
   min-height: 32px;
   border: 0;
   background: transparent;
@@ -95,6 +260,40 @@ button {
   letter-spacing: 0.04em;
   line-height: 1;
   text-transform: uppercase;
+}
+
+.promo-logos {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  color: var(--ad-white);
+  flex-shrink: 0;
+}
+
+.promo-logos .adidas-logo {
+  display: block;
+  width: 36px;
+  height: 22px;
+  fill: var(--ad-white);
+}
+
+.promo-logos .brand-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--ad-white);
+}
+
+.promo-logos .fifa-logo {
+  display: block;
+  width: 42px;
+  height: 24px;
+  fill: var(--ad-white);
+  color: var(--ad-white);
+}
+
+.promo-logos svg path {
+  fill: var(--ad-white) !important;
 }
 
 .main-nav a:hover {
@@ -317,6 +516,290 @@ button {
 .ad-btn-arrow {
   font-size: 20px;
   line-height: 0;
+}
+
+.world-cup-hero {
+  position: relative;
+  height: 760px;
+  margin-top: -1px;
+  overflow: hidden;
+  background-image: linear-gradient(
+      90deg,
+      rgba(8, 8, 7, 0.94) 0%,
+      rgba(8, 8, 7, 0.8) 27%,
+      rgba(8, 8, 7, 0.08) 58%,
+      rgba(8, 8, 7, 0.18) 100%
+    ),
+    url("/S01VPC.webp");
+  background-position: top center;
+  background-size: cover;
+  color: var(--ad-white);
+}
+
+.hero-copy-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 390px);
+  margin-left: clamp(26px, 20.3vw, 390px);
+  padding-top: 86px;
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.hero-stars {
+  position: relative;
+  display: inline-block;
+  color: color-mix(in srgb, var(--ad-gold) 35%, transparent);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hero-stars::before {
+  position: absolute;
+  inset: 0;
+  width: var(--rating);
+  overflow: hidden;
+  color: var(--ad-gold-light);
+  content: "★★★★★";
+  white-space: nowrap;
+}
+
+.hero-title {
+  display: grid;
+  max-width: 330px;
+  margin: 0;
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 43px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.hero-title span:nth-child(2) {
+  background: var(--ad-gold-gradient);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.hero-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 32px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero-compare {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  background: #d9414c;
+  color: var(--ad-white);
+  font-size: 14px;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.hero-carousel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 600px);
+  margin-bottom: 22px;
+}
+
+.hero-carousel-item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #f3f2f0;
+}
+
+.hero-carousel-item:nth-child(n + 5) {
+  display: none;
+}
+
+.hero-carousel-item img {
+  object-fit: cover;
+}
+
+.hero-size-block {
+  display: grid;
+  gap: 12px;
+}
+
+.hero-size-label {
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-size-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hero-size-choice {
+  position: relative;
+  min-height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--ad-white);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hero-size-choice[aria-pressed="true"] {
+  border-color: var(--ad-gold);
+  background: rgba(205, 160, 93, 0.1);
+  color: var(--ad-gold-light);
+}
+
+.hero-size-choice small {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  background: var(--ad-gold-gradient);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.65em;
+  text-align: center;
+}
+
+.hero-buy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 14px;
+  border: 0;
+  background: var(--ad-gold-gradient);
+  color: #15110b;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.promo-story-stack {
+  background: #050505;
+}
+
+.promo-story-section {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+  background-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.04) 53%,
+      rgba(0, 0, 0, 0.72) 67%,
+      rgba(0, 0, 0, 0.96) 100%
+    ),
+    url("/S02VPC.webp");
+  background-position: top center;
+  background-size: cover;
+  color: var(--ad-white);
+}
+
+.promo-story-section + .promo-story-section {
+  border-top: 1px solid rgba(240, 212, 146, 0.16);
+}
+
+.promo-story-copy {
+  position: absolute;
+  top: 174px;
+  right: clamp(42px, 14.7vw, 282px);
+  width: min(360px, calc(100% - 48px));
+}
+
+.promo-story-copy h2 {
+  display: grid;
+  margin: 0 0 28px;
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.promo-story-copy .is-gold {
+  background: var(--ad-gold-gradient);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+}
+
+.promo-story-copy p {
+  max-width: 335px;
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.16;
+}
+
+.promo-story-copy strong {
+  display: grid;
+  margin-bottom: 24px;
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.promo-story-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 194px;
+  min-height: 46px;
+  border: 0;
+  background: var(--ad-gold-gradient);
+  color: #15110b;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.promo-story-note {
+  position: absolute;
+  right: 8vw;
+  bottom: -38px;
+  color: rgba(240, 212, 146, 0.08);
+  font-family: "Anton", var(--ad-font-display);
+  font-size: 210px;
+  line-height: 1;
 }
 
 .eyebrow {
@@ -742,6 +1225,20 @@ h1 {
   gap: 12px;
 }
 
+.review-person {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.review-photo {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 0;
+  background: var(--ad-gray-100);
+}
+
 .review-author span,
 .review-color,
 .review-title-row time {
@@ -846,6 +1343,140 @@ h1 {
 }
 
 @media (max-width: 959px) {
+  .world-cup-hero {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-top: 280px;
+    padding-bottom: 60px;
+    background-image: linear-gradient(
+        180deg,
+        rgba(8, 8, 7, 0.02) 0%,
+        rgba(8, 8, 7, 0.16) 40%,
+        rgba(8, 8, 7, 0.86) 100%
+      ),
+      url("/S01VMB.webp");
+    background-position: top center;
+    background-size: cover;
+  }
+
+  .hero-copy-panel {
+    width: min(calc(100% - 64px), 420px);
+    margin-left: 32px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-meta-row {
+    max-width: 330px;
+  }
+
+  .hero-title {
+    max-width: min(100%, 360px);
+    font-size: clamp(32px, 9vw, 38px);
+  }
+
+  .hero-title span {
+    white-space: nowrap;
+  }
+
+  .hero-carousel {
+    display: flex;
+    flex-wrap: nowrap;
+    width: calc(100vw - 64px);
+    max-width: none;
+    gap: 2px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0;
+    scrollbar-width: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: grab;
+    touch-action: pan-x;
+    user-select: none;
+  }
+
+  .hero-carousel::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .hero-carousel-item {
+    flex: 0 0 86vw;
+    width: 86vw;
+    min-width: 86vw;
+    aspect-ratio: 1 / 1;
+    scroll-snap-align: start;
+  }
+
+  .hero-carousel-item:nth-child(n + 5) {
+    display: block;
+  }
+
+  .hero-size-options,
+  .hero-buy-button {
+    max-width: min(300px, calc(100vw - 64px));
+  }
+
+  .hero-buy-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-bottom: 0;
+  }
+
+  .promo-story-section {
+    min-height: 0;
+    padding: 360px 32px 42px;
+    background-image: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.04) 0%,
+        rgba(0, 0, 0, 0.12) 42%,
+        rgba(0, 0, 0, 0.86) 63%,
+        rgba(0, 0, 0, 0.98) 100%
+      ),
+      url("/S02VMB.webp");
+    background-position: top center;
+    background-size: cover;
+  }
+
+  .promo-story-copy {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: min(100%, 330px);
+  }
+
+  .promo-story-copy h2 {
+    margin-bottom: 20px;
+    font-size: 31px;
+  }
+
+  .promo-story-copy p {
+    max-width: 300px;
+    margin-bottom: 22px;
+    font-size: 15px;
+  }
+
+  .promo-story-copy strong {
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .promo-story-button {
+    width: min(100%, 300px);
+    max-width: calc(100vw - 64px);
+  }
+
+  .promo-story-note {
+    display: none;
+  }
+
   .main-nav {
     display: none;
   }
